@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abdelhamid Ben Brahim - Data Engineer / Analytics Engineer</title>
+    <meta name="description" content="Data engineer and chartered accountant in London. I build regulatory reporting platforms, data lineage and AI tooling for financial services.">
+    <meta name="color-scheme" content="light dark">
+    <link rel="canonical" href="https://tonpazoldyck.github.io/ABswebpage/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Abdelhamid Ben Brahim - Data Engineer / Analytics Engineer">
+    <meta property="og:description" content="Data engineer and chartered accountant in London. I build regulatory reporting platforms, data lineage and AI tooling for financial services.">
+    <meta property="og:url" content="https://tonpazoldyck.github.io/ABswebpage/">
+    <meta property="og:image" content="https://tonpazoldyck.github.io/ABswebpage/assets/images/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Abdelhamid Ben Brahim",
+        "jobTitle": "Data Engineer",
+        "url": "https://tonpazoldyck.github.io/ABswebpage/",
+        "address": { "@type": "PostalAddress", "addressLocality": "London", "addressCountry": "GB" },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "University College London" },
+        "knowsAbout": ["Data engineering", "dbt", "Regulatory reporting", "Data lineage", "AI agents"],
+        "sameAs": ["https://www.linkedin.com/in/abdelhamid-ben-brahim/", "https://github.com/TonpaZoldyck"]
+    }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Navbar -->
+    <nav class="navbar" aria-label="Main">
+        <div class="container">
+            <a href="index.html" class="nav-brand" aria-label="Abdelhamid Ben Brahim, home">AB</a>
+            <button class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html" class="nav-active" aria-current="page">Home</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-overlay" id="nav-overlay"></div>
+        </div>
+    </nav>
+
+    <main id="main">
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1 id="hero-name">Hi, I'm Abdel.</h1>
+            <p class="hero-role" id="hero-title">Data Engineer | Analytics Engineer | Financial Services</p>
+            <p class="hero-statement" id="hero-tagline">I build and run the data platform behind a UK bank's regulatory reporting. I'm also a chartered accountant, so I understand the numbers as well as the pipelines.</p>
+            <div class="cta-buttons cta-buttons--start">
+                <a href="#featured-projects" class="btn">See My Work</a>
+                <a href="assets/cv/Abdelhamid_Ben_Brahim_CV.pdf" class="btn btn-outline" id="hero-cv"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#file-arrow-down"></use></svg> Download CV</a>
+                <span class="hero-socials" id="hero-socials"></span>
+            </div>
+            <dl class="stats" id="hero-stats"></dl>
+        </div>
+    </section>
+
+    <!-- Featured Projects Section -->
+    <section id="featured-projects">
+        <div class="container">
+            <h2 class="section-title">Featured Work</h2>
+            <p class="section-intro">Production systems I've designed, built and run in regulated banking.</p>
+            <div id="featured-projects-list"></div>
+            <noscript><p class="load-error">Projects need JavaScript to load. You can still find my work on <a href="https://www.linkedin.com/in/abdelhamid-ben-brahim/">LinkedIn</a> or <a href="assets/cv/Abdelhamid_Ben_Brahim_CV.pdf">download my CV</a>.</p></noscript>
+            <a href="projects.html" class="text-link">All projects in detail <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></a>
+        </div>
+    </section>
+
+    <!-- About (Short) + Now -->
+    <section id="about" class="band">
+        <div class="container split">
+            <div>
+                <h2 class="section-title">About</h2>
+                <p>I've spent six years across Big 4 audit analytics and financial services. I trained as a chartered accountant at Deloitte, but the part I cared about was the data, so I moved into engineering.</p>
+                <p>Today I own a bank's regulatory reporting platform end to end. I can sit with the business, work out what a requirement means, then build the pipeline that delivers it.</p>
+                <a href="about.html" class="text-link">Full experience <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></a>
+            </div>
+            <div class="now-card">
+                <h2>What I'm working on now</h2>
+                <ul class="bullet-list" id="now-list"></ul>
+                <p class="now-updated" id="now-updated"></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Personal Projects Section -->
+    <section id="personal-projects">
+        <div class="container">
+            <h2 class="section-title">Things I Build for Fun</h2>
+            <p class="section-intro">Side projects, two of them live and free to play.</p>
+            <div class="mini-grid mini-grid--three" id="personal-projects-list"></div>
+            <a href="projects.html#earlier" class="text-link text-link--after">It started with a movie recommender in 2023 <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></a>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="band">
+        <div class="container">
+            <h2 class="section-title">Skills</h2>
+            <div class="skills-grid" id="skills-grid"></div>
+        </div>
+    </section>
+
+    <!-- Blog Preview Section -->
+    <section class="blog-preview-section">
+        <div class="container">
+            <h2 class="section-title">From the Blog</h2>
+            <p class="section-intro">What I've learned building data systems in financial services.</p>
+            <div class="blog-preview-grid" id="blog-preview-grid"></div>
+            <a href="blog.html" class="text-link">All posts <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></a>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Interested in working together?</h2>
+            <p>I'm open to senior data engineering and analytics engineering roles.</p>
+            <div class="cta-buttons">
+                <a href="contact.html" class="btn">Get in Touch</a>
+            </div>
+        </div>
+    </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <p>&copy; 2026 Abdelhamid Ben Brahim. Data Engineer / Analytics Engineer.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile nav toggle
+        const navToggle = document.getElementById('nav-toggle');
+        const navLinks = document.getElementById('nav-links');
+        const navOverlay = document.getElementById('nav-overlay');
+
+        function setNav(open) {
+            navLinks.classList.toggle('active', open);
+            navOverlay.classList.toggle('active', open);
+            navToggle.setAttribute('aria-expanded', open);
+        }
+
+        navToggle.addEventListener('click', () => setNav(!navLinks.classList.contains('active')));
+        navOverlay.addEventListener('click', () => setNav(false));
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') setNav(false); });
+
+        const icon = name => `<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#${name}"></use></svg>`;
+        const list = items => items.map(i => `<li>${i}</li>`).join('');
+        const tags = items => items.map(t => `<span class="tag">${t}</span>`).join('');
+
+        // Lead project: full-width card with its diagram
+        function renderLeadProject(p) {
+            return `
+                <article class="project-card">
+                    <div class="project-img"><img src="${p.diagram}" alt="${p.diagramAlt}" width="400" height="300"></div>
+                    <div class="project-content">
+                        <span class="featured-label">${p.label}</span>
+                        <h3 class="project-title">${p.title}</h3>
+                        <p class="project-headline">${p.headline}</p>
+                        <p class="project-summary">${p.summary}</p>
+                        <div class="project-tags">${tags(p.tech)}</div>
+                        <div class="project-links">
+                            <a href="projects.html#${p.id}" class="btn">View Details</a>
+                            ${p.post ? `<a href="${p.post}" class="btn btn-outline">Read How It Works</a>` : ''}
+                        </div>
+                    </div>
+                </article>
+            `;
+        }
+
+        // Other featured projects: compact cards
+        function renderCompactProject(p) {
+            return `
+                <a href="projects.html#${p.id}" class="compact-card">
+                    <span class="featured-label">${p.label}</span>
+                    <h3>${p.title}</h3>
+                    <p class="project-headline">${p.headline}</p>
+                    <p>${p.summary}</p>
+                    <span class="text-link">View details ${icon('arrow-right')}</span>
+                </a>
+            `;
+        }
+
+        function renderPersonalProject(p) {
+            return `
+                <article class="mini-card" id="${p.id}">
+                    <div class="mini-card-img"><img src="${p.image}" alt="${p.imageAlt}" width="400" height="250" loading="lazy"></div>
+                    <div class="mini-card-body">
+                        <span class="status${p.status === 'Live' ? ' status--live' : ''}">${p.status}</span>
+                        <h3>${p.title}</h3>
+                        <p>${p.summary}</p>
+                        <div class="project-tags">${tags(p.tech)}</div>
+                        ${p.link ? `<a href="${p.link}" target="_blank" rel="noopener" class="text-link">${p.linkText} ${icon('arrow-up-right-from-square')}</a>` : ''}
+                    </div>
+                </article>
+            `;
+        }
+
+        function renderSkills(skills) {
+            const groups = [
+                ['Languages', 'code', skills.languages],
+                ['Data Engineering', 'database', skills.dataEngineering],
+                ['Tools & Platforms', 'server', skills.toolsPlatforms],
+                ['AI Engineering', 'robot', skills.aiAgentEngineering]
+            ];
+            return groups.map(([title, iconName, items]) => `
+                <div class="skill-category">
+                    <h3>${icon(iconName)} ${title}</h3>
+                    <ul class="skill-list">${list(items)}</ul>
+                </div>
+            `).join('');
+        }
+
+        function renderBlogPreview(post) {
+            return `
+                <a href="${post.url}" class="blog-preview-card">
+                    <span class="blog-date">${post.dateFormatted}</span>
+                    <h3 class="blog-preview-title">${post.title}</h3>
+                    <p class="blog-preview-summary">${post.summary}</p>
+                    <div class="post-tags">${tags(post.tags)}</div>
+                </a>
+            `;
+        }
+
+        fetch('content/content.json')
+            .then(r => r.json())
+            .then(data => {
+                const { profile } = data;
+                const { github, linkedin, email } = profile.socials;
+
+                // Hero
+                document.getElementById('hero-name').textContent = `Hi, I'm ${profile.shortName}.`;
+                document.getElementById('hero-title').textContent = profile.title;
+                document.getElementById('hero-tagline').textContent = profile.tagline;
+                document.getElementById('hero-cv').href = profile.cv;
+                document.getElementById('hero-socials').innerHTML = `
+                    <a href="${github}" target="_blank" rel="noopener" class="hero-social-link" aria-label="GitHub">${icon('github')}</a>
+                    <a href="${linkedin}" target="_blank" rel="noopener" class="hero-social-link" aria-label="LinkedIn">${icon('linkedin')}</a>
+                    <a href="${email}" class="hero-social-link" aria-label="Email">${icon('envelope')}</a>
+                `;
+                document.getElementById('hero-stats').innerHTML = profile.stats
+                    .map(s => `<div class="stat"><dt>${s.label}</dt><dd>${s.value}</dd></div>`).join('');
+
+                // Now
+                document.getElementById('now-list').innerHTML = list(profile.now.items);
+                document.getElementById('now-updated').textContent = `Updated ${profile.now.updated}`;
+
+                // Projects
+                const [lead, ...others] = data.featuredProjects;
+                document.getElementById('featured-projects-list').innerHTML =
+                    renderLeadProject(lead) + `<div class="compact-grid">${others.map(renderCompactProject).join('')}</div>`;
+                document.getElementById('personal-projects-list').innerHTML =
+                    data.personalProjects.slice(0, 3).map(renderPersonalProject).join('');
+
+                // Skills and blog
+                document.getElementById('skills-grid').innerHTML = renderSkills(data.skills);
+                document.getElementById('blog-preview-grid').innerHTML =
+                    data.blogPosts.slice(0, 3).map(renderBlogPreview).join('');
+            })
+            .catch(err => {
+                console.error('Failed to load content.json:', err);
+                document.getElementById('featured-projects-list').innerHTML =
+                    '<p class="load-error">This didn\'t load. Try refreshing, or <a href="assets/cv/Abdelhamid_Ben_Brahim_CV.pdf">download my CV</a>.</p>';
+                document.getElementById('blog-preview-grid').innerHTML = '';
+            });
+    </script>
+
+</body>
+</html>

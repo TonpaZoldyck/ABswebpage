@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Building Column-Level Lineage for a 425-Model dbt Project - Abdelhamid Ben Brahim</title>
+    <meta name="description" content="Our lineage took three people a month to update by hand. Here is how I replaced it with a tool that works it out from the code on every run.">
+    <meta name="color-scheme" content="light dark">
+    <link rel="canonical" href="https://tonpazoldyck.github.io/ABswebpage/blog/column-level-lineage.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Building Column-Level Lineage for a 425-Model dbt Project">
+    <meta property="og:description" content="Our lineage took three people a month to update by hand. Here is how I replaced it with a tool that works it out from the code on every run.">
+    <meta property="og:url" content="https://tonpazoldyck.github.io/ABswebpage/blog/column-level-lineage.html">
+    <meta property="og:image" content="https://tonpazoldyck.github.io/ABswebpage/assets/images/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Navbar -->
+    <nav class="navbar" aria-label="Main">
+        <div class="container">
+            <a href="../index.html" class="nav-brand" aria-label="Abdelhamid Ben Brahim, home">AB</a>
+            <button class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../projects.html">Projects</a></li>
+                <li><a href="../blog.html" class="nav-active" aria-current="page">Blog</a></li>
+                <li><a href="../about.html">About</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-overlay" id="nav-overlay"></div>
+        </div>
+    </nav>
+
+    <main id="main">
+
+    <!-- Post Header -->
+    <section class="page-header">
+        <div class="container container--post">
+            <a href="../blog.html" class="back-link"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-left"></use></svg> Back to Blog</a>
+            <div class="post-meta-row">
+                <span class="blog-date">27 December 2026</span>
+                <div class="post-tags">
+                    <span class="tag">dbt</span><span class="tag">Python</span><span class="tag">Data Lineage</span><span class="tag">AI Agents</span>
+                </div>
+            </div>
+            <h1>Building Column-Level Lineage for a 425-Model dbt Project</h1>
+        </div>
+    </section>
+
+    <!-- Post Content -->
+    <section class="post-section">
+        <div class="container container--post">
+            <article class="post-content">
+
+                <p>If a regulator asks where a number came from, "I think it's this table" is not an answer. You need to
+                    show the path: this output column, from these models, from that source.</p>
+
+                <p>For a long time we produced that path by hand. I've been replacing that manual
+                    process with a tool that works the lineage out from the code. The first phase is live, and the
+                    remaining outputs are due early in 2027.</p>
+
+                <h2>What It Looked Like Before</h2>
+
+                <p>A developer would open a dbt model, find a column, follow it to the model before, and keep going until
+                    they reached a source. Then they would write it down and sign it off.</p>
+
+                <p>Our last full refresh by hand took a month: two people full time, plus around 40% of my time. As soon
+                    as the code changed again, the document started to age.</p>
+
+                <p>Asking an AI model to do the reading was quicker, but it didn't solve the problem. It used a lot of
+                    tokens, it could give a different answer each time, and it could be wrong without looking wrong.
+                    People make mistakes too, but a person signs their work.</p>
+
+                <h2>Why Tracing Is Harder Than It Sounds</h2>
+
+                <p>dbt already draws a graph of which model depends on which. That tells you two models are connected. It
+                    doesn't tell you which column in one feeds which column in the other.</p>
+
+                <p>My first version, written in Python, handled columns with one, two or three branches well. Then I
+                    pointed it at the big tables.</p>
+
+                <p>One entity can pass through four or five layers: an input, several staging steps, a pre-output and the
+                    output itself. Because of how the business is structured and what the rules require, it can also
+                    arrive from 16 to 20 different branches. Each branch brings its own edge cases:</p>
+
+                <ul class="bullet-list">
+                    <li><strong><code>SELECT *</code></strong> hides the columns, so they have to be worked out from the
+                        model before.</li>
+                    <li><strong>Missing refs and sources.</strong> If a model names a table directly, the trail goes cold,
+                        so everything has to go through <code>ref()</code> or <code>source()</code>.</li>
+                    <li><strong>Scope.</strong> We needed lineage for regulatory outputs, not for every internal report.
+                        Keeping to those kept the problem solvable.</li>
+                </ul>
+
+                <div class="code-block">
+                    <div class="code-label">A simplified example, with made-up names</div>
+                    <pre><code>-- Which source does "balance" come from?
+SELECT * FROM {{ ref('stg_loans_retail') }}
+UNION ALL
+SELECT * FROM {{ ref('stg_loans_business') }}
+
+-- Nothing here mentions "balance" at all.
+-- The answer is one or more models further back,
+-- and it can be different for each branch.</code></pre>
+                </div>
+
+                <h2>Five Branches That Are Really One</h2>
+
+                <p>The most useful improvement wasn't about parsing. It was about meaning.</p>
+
+                <p>The code might show five branches feeding a table. Someone who knows the business would say there is
+                    only one, because all five are the same lending product arriving by different routes. A diagram with
+                    five boxes is technically right and not much help to anyone.</p>
+
+                <p>So I defined categories that mean something to the business and apply them the same way everywhere.
+                    The detail is still there underneath, but the picture matches how people think about the bank.</p>
+
+                <h2>Deciding What "Correct" Means</h2>
+
+                <p>A lineage tool that is quietly wrong is worse than none, because people will trust it. I checked traces
+                    by hand to build a set of known-good answers, then tested the tool against them after each change.</p>
+
+                <p>Every trace now carries a status, and a reason if it falls short.</p>
+
+                <div class="code-block">
+                    <div class="code-label">Illustrative output, with made-up names</div>
+                    <pre><code>output column            status               reason
+exposure.balance         fully validated
+exposure.product_type    fully validated
+exposure.region          partly validated     1 branch needs review</code></pre>
+                </div>
+
+                <p>This changed how I worked as well as what I shipped. I built the tool with a coding agent, and once
+                    "correct" was written down, the agent could check its own work: make a change, run the checks, read
+                    the code and try again. Without a definition of success it would only have been guessing faster.</p>
+
+                <h2>Let the Tool Decide and the Agent Explain</h2>
+
+                <p>The tool is also available to the team as an agent skill. If a developer asks where a column comes
+                    from, the agent runs the tool and explains the result. It doesn't try to work out the lineage
+                    itself.</p>
+
+                <p>I now use that split wherever I can. If a question has one right answer, code should find it. The
+                    agent is there to make the answer easy to ask for and easy to understand.</p>
+
+                <h2>What Changed</h2>
+
+                <ul class="bullet-list">
+                    <li>Lineage is produced on every run, so it describes the code that actually ran.</li>
+                    <li>A job that took three people a month is now part of the process.</li>
+                    <li>Many of our outputs are fully validated, and the ones that aren't say why.</li>
+                    <li>Business documentation is easier to write, because the technical part is already done.</li>
+                </ul>
+
+                <h2>If You're Thinking of Building One</h2>
+
+                <ul class="bullet-list">
+                    <li><strong>Start with the outputs that matter.</strong> Work backwards from them and ignore the rest
+                        for now.</li>
+                    <li><strong>Verify some answers by hand first.</strong> You can't test the tool without them.</li>
+                    <li><strong>Make it admit uncertainty.</strong> "Partly validated, and here is why" earns more trust
+                        than a confident diagram.</li>
+                    <li><strong>Keep the rules modular.</strong> SQL styles change and people do unexpected things. New
+                        cases should be easy to add.</li>
+                </ul>
+
+                <div class="post-footer">
+                    <a href="../projects.html#lineage-engine" class="btn">See the Project</a>
+                    <a href="../blog.html" class="btn btn-outline">All Posts</a>
+                </div>
+
+            </article>
+        </div>
+    </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../projects.html">Projects</a></li>
+                <li><a href="../blog.html">Blog</a></li>
+                <li><a href="../about.html">About</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+            </ul>
+            <p>&copy; 2026 Abdelhamid Ben Brahim. Data Engineer / Analytics Engineer.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile nav toggle
+        const navToggle = document.getElementById('nav-toggle');
+        const navLinks = document.getElementById('nav-links');
+        const navOverlay = document.getElementById('nav-overlay');
+
+        function setNav(open) {
+            navLinks.classList.toggle('active', open);
+            navOverlay.classList.toggle('active', open);
+            navToggle.setAttribute('aria-expanded', open);
+        }
+
+        navToggle.addEventListener('click', () => setNav(!navLinks.classList.contains('active')));
+        navOverlay.addEventListener('click', () => setNav(false));
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') setNav(false); });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Abdelhamid Ben Brahim | Data Engineer</title>
+    <meta name="description" content="Data engineer and ACA-qualified accountant. Six years across Deloitte, Gravita and a UK specialist bank.">
+    <meta name="color-scheme" content="light dark">
+    <link rel="canonical" href="https://tonpazoldyck.github.io/ABswebpage/about.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="About - Abdelhamid Ben Brahim | Data Engineer">
+    <meta property="og:description" content="Data engineer and ACA-qualified accountant. Six years across Deloitte, Gravita and a UK specialist bank.">
+    <meta property="og:url" content="https://tonpazoldyck.github.io/ABswebpage/about.html">
+    <meta property="og:image" content="https://tonpazoldyck.github.io/ABswebpage/assets/images/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Navbar -->
+    <nav class="navbar" aria-label="Main">
+        <div class="container">
+            <a href="index.html" class="nav-brand" aria-label="Abdelhamid Ben Brahim, home">AB</a>
+            <button class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="about.html" class="nav-active" aria-current="page">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-overlay" id="nav-overlay"></div>
+        </div>
+    </nav>
+
+    <main id="main">
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>About Me</h1>
+            <p class="page-subtitle">A data engineer who trained as a chartered accountant. I understand what the numbers mean, and I build the systems that produce them.</p>
+        </div>
+    </section>
+
+    <!-- About Content -->
+    <section class="about-page-section">
+        <div class="container about-page-grid">
+
+            <!-- Left Column: Bio + Experience -->
+            <div class="about-main">
+
+                <div class="about-card">
+                    <h2 class="section-title">Who I Am</h2>
+                    <p>I studied Management Science at UCL, graduated with a First, and qualified as a chartered accountant at Deloitte. I soon realised the part I cared about was the data: I was the one writing the SQL and Python to replace what people did by hand.</p>
+                    <p>So I moved into engineering. At Gravita I was the only analyst and engineer, and built the reporting from the ground up. Now I own a bank's regulatory reporting platform, and lead AI adoption in the team around it.</p>
+                    <p>I like hard systems with real consequences, clear ownership, and making things fail early instead of late.</p>
+                </div>
+
+                <div class="about-card">
+                    <h2 class="section-title">Experience</h2>
+
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <span class="timeline-date">May 2025 to present</span>
+                            <h3 class="timeline-title">Data Specialist (Data Engineer)</h3>
+                            <p class="timeline-company">UK specialist bank</p>
+                            <ul class="bullet-list">
+                                <li>Own the regulatory reporting platform: Python ingestion, about 425 dbt models, Prefect orchestration and production deployments for all COREP, FINREP and Basel III/IV inputs</li>
+                                <li>Built a column-level lineage engine that traces regulatory outputs back to source on every run, replacing a manual refresh that took three people about a month</li>
+                                <li>Re-architected orchestration and validation with one other developer: model runs down from 1h 30m to 27 minutes, and failures found in 3&ndash;5 minutes instead of 1&ndash;2 hours</li>
+                                <li>Sped up the monthly reporting cycle, now as little as a week, with 100% of submissions on time and accurate</li>
+                                <li>Moved corporate deposits off a legacy system in about three months, onboarded an acquired specialist lender in about six weeks, and delivered the reporting side of a new treasury system</li>
+                                <li>Built a three-way reconciliation between source, ledger and reporting output, cutting one portfolio&rsquo;s monthly differences by about 95%</li>
+                                <li>AI champion for regulatory reporting: built agents and shared skills, and coach engineers and senior stakeholders every week</li>
+                                <li>Introduced pull-request reviews and a CI gate, both now part of how the team works</li>
+                            </ul>
+                        </div>
+
+                        <div class="timeline-item">
+                            <span class="timeline-date">Feb 2024 to May 2025</span>
+                            <h3 class="timeline-title">Data Analyst</h3>
+                            <p class="timeline-company">Gravita</p>
+                            <ul class="bullet-list">
+                                <li>Sole analyst and data engineer at a private equity-backed accountancy group</li>
+                                <li>Built the finance data mart across CCH, Dynamics 365 and Business Central with Azure Data Factory and dbt</li>
+                                <li>Moved an acquired firm&rsquo;s legacy database into a clean relational model, making group reporting possible for the first time</li>
+                                <li>Rebuilt the productivity model as a star schema: one trusted source across every business line</li>
+                                <li>Built the Power BI semantic model behind the firm&rsquo;s live dashboards, and a revenue forecast with 87% accuracy</li>
+                                <li>Brought GitHub Copilot into the reporting and dbt work, and helped a business-side dashboard analyst with data modelling</li>
+                            </ul>
+                        </div>
+
+                        <div class="timeline-item">
+                            <span class="timeline-date">Sep 2020 to Nov 2023</span>
+                            <h3 class="timeline-title">Assistant Manager, Analytics</h3>
+                            <p class="timeline-company">Deloitte</p>
+                            <ul class="bullet-list">
+                                <li>Ran audit and assurance engagements for private equity and real estate clients, leading teams of 5&ndash;6 analysts</li>
+                                <li>Automated fund valuation testing in Python, cutting work that took days or weeks to hours or minutes</li>
+                                <li>Built SQL, VBA and Power BI tools for journal testing and portfolio analysis</li>
+                                <li>Qualified as a chartered accountant, passing every exam first time</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: CV + Education + Skills -->
+            <aside class="about-sidebar">
+
+                <a href="assets/cv/Abdelhamid_Ben_Brahim_CV.pdf" class="btn btn--cv"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#file-arrow-down"></use></svg> Download CV</a>
+
+                <div class="sidebar-card">
+                    <h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#graduation-cap"></use></svg> Education</h3>
+                    <p class="edu-title">BSc Management Science, First Class</p>
+                    <p class="edu-meta">University College London, 2020</p>
+                    <p class="edu-title">ACA Chartered Accountant</p>
+                    <p class="edu-meta">ICAEW, 2023</p>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#code"></use></svg> Languages</h3>
+                    <div class="tag-group">
+                        <span class="tag">Python</span>
+                        <span class="tag">SQL / T-SQL</span>
+                        <span class="tag">Bash</span>
+                        <span class="tag">PowerShell</span>
+                    </div>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#database"></use></svg> Data Engineering</h3>
+                    <div class="tag-group">
+                        <span class="tag">dbt</span>
+                        <span class="tag">Data contracts</span>
+                        <span class="tag">Column-level lineage</span>
+                        <span class="tag">Star schema</span>
+                        <span class="tag">Query optimisation</span>
+                        <span class="tag">CI/CD</span>
+                        <span class="tag">COREP / FINREP</span>
+                    </div>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#server"></use></svg> Tools &amp; Platforms</h3>
+                    <div class="tag-group">
+                        <span class="tag">Prefect</span>
+                        <span class="tag">SQL Server</span>
+                        <span class="tag">PostgreSQL</span>
+                        <span class="tag">DuckDB / DuckLake</span>
+                        <span class="tag">Azure</span>
+                        <span class="tag">AWS</span>
+                        <span class="tag">Power BI</span>
+                        <span class="tag">Tableau</span>
+                    </div>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#robot"></use></svg> AI Engineering</h3>
+                    <div class="tag-group">
+                        <span class="tag">Agent skills</span>
+                        <span class="tag">OpenAI Codex</span>
+                        <span class="tag">RAG / Vector search</span>
+                        <span class="tag">Hugging Face</span>
+                        <span class="tag">Anomaly detection</span>
+                    </div>
+                </div>
+
+            </aside>
+
+        </div>
+    </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <p>&copy; 2026 Abdelhamid Ben Brahim. Data Engineer / Analytics Engineer.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile nav toggle
+        const navToggle = document.getElementById('nav-toggle');
+        const navLinks = document.getElementById('nav-links');
+        const navOverlay = document.getElementById('nav-overlay');
+
+        function setNav(open) {
+            navLinks.classList.toggle('active', open);
+            navOverlay.classList.toggle('active', open);
+            navToggle.setAttribute('aria-expanded', open);
+        }
+
+        navToggle.addEventListener('click', () => setNav(!navLinks.classList.contains('active')));
+        navOverlay.addEventListener('click', () => setNav(false));
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') setNav(false); });
+    </script>
+
+</body>
+</html>

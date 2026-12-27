@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects - Abdelhamid Ben Brahim | Data Engineer</title>
+    <meta name="description" content="Regulatory data platforms, column-level lineage, migrations, AI tooling and side projects by Abdelhamid Ben Brahim.">
+    <meta name="color-scheme" content="light dark">
+    <link rel="canonical" href="https://tonpazoldyck.github.io/ABswebpage/projects.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Projects - Abdelhamid Ben Brahim | Data Engineer">
+    <meta property="og:description" content="Regulatory data platforms, column-level lineage, migrations, AI tooling and side projects by Abdelhamid Ben Brahim.">
+    <meta property="og:url" content="https://tonpazoldyck.github.io/ABswebpage/projects.html">
+    <meta property="og:image" content="https://tonpazoldyck.github.io/ABswebpage/assets/images/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Navbar -->
+    <nav class="navbar" aria-label="Main">
+        <div class="container">
+            <a href="index.html" class="nav-brand" aria-label="Abdelhamid Ben Brahim, home">AB</a>
+            <button class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="projects.html" class="nav-active" aria-current="page">Projects</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-overlay" id="nav-overlay"></div>
+        </div>
+    </nav>
+
+    <main id="main">
+
+    <!-- Header Section -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Projects</h1>
+            <p class="page-subtitle">The systems I've built at work, and the things I build for fun. Code and names from client and bank work stay private.</p>
+        </div>
+    </section>
+
+    <!-- Featured Projects Section -->
+    <section id="featured">
+        <div class="container">
+            <h2 class="section-title">Featured Work</h2>
+            <div id="featured-projects-list"></div>
+            <noscript><p class="load-error">Projects need JavaScript to load. You can still find my work on <a href="https://www.linkedin.com/in/abdelhamid-ben-brahim/">LinkedIn</a> or <a href="assets/cv/Abdelhamid_Ben_Brahim_CV.pdf">download my CV</a>.</p></noscript>
+        </div>
+    </section>
+
+    <!-- Personal Projects Section -->
+    <section id="personal" class="band">
+        <div class="container">
+            <h2 class="section-title">Personal Projects</h2>
+            <div class="mini-grid" id="personal-projects-list"></div>
+        </div>
+    </section>
+
+    <!-- Additional Projects Section -->
+    <section id="additional" class="section--tight-bottom">
+        <div class="container">
+            <h2 class="section-title">More Work</h2>
+            <div class="more-grid" id="additional-projects-list"></div>
+        </div>
+    </section>
+
+    <!-- Earlier Projects Section -->
+    <section id="earlier">
+        <div class="container">
+            <h2 class="section-title">Where It Started</h2>
+            <p class="section-intro">Two projects from 2023, before coding agents were part of how I work.</p>
+            <div class="mini-grid" id="earlier-projects-list"></div>
+        </div>
+    </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <p>&copy; 2026 Abdelhamid Ben Brahim. Data Engineer / Analytics Engineer.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile nav toggle
+        const navToggle = document.getElementById('nav-toggle');
+        const navLinks = document.getElementById('nav-links');
+        const navOverlay = document.getElementById('nav-overlay');
+
+        function setNav(open) {
+            navLinks.classList.toggle('active', open);
+            navOverlay.classList.toggle('active', open);
+            navToggle.setAttribute('aria-expanded', open);
+        }
+
+        navToggle.addEventListener('click', () => setNav(!navLinks.classList.contains('active')));
+        navOverlay.addEventListener('click', () => setNav(false));
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') setNav(false); });
+
+        const icon = name => `<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#${name}"></use></svg>`;
+        const list = items => items.map(i => `<li>${i}</li>`).join('');
+        const tags = items => items.map(t => `<span class="tag">${t}</span>`).join('');
+
+        const whatIDid = p => `
+            <details class="project-details">
+                <summary>What I did</summary>
+                <ul class="bullet-list">${list(p.whatIDid)}</ul>
+            </details>
+        `;
+
+        function renderFeaturedProject(p) {
+            return `
+                <article class="project-card" id="${p.id}">
+                    <div class="project-img"><img src="${p.diagram}" alt="${p.diagramAlt}" width="400" height="300" loading="lazy"></div>
+                    <div class="project-content">
+                        <span class="featured-label">${p.label}</span>
+                        <h3 class="project-title">${p.title}</h3>
+                        <p class="project-headline">${p.headline}</p>
+                        <p class="project-summary">${p.summary}</p>
+                        <h4 class="project-section-title">Results</h4>
+                        <ul class="bullet-list">${list(p.impact)}</ul>
+                        ${whatIDid(p)}
+                        <div class="project-tags">${tags(p.tech)}</div>
+                        ${p.post ? `<div class="project-links"><a href="${p.post}" class="btn btn-outline">Read How It Works</a></div>` : ''}
+                    </div>
+                </article>
+            `;
+        }
+
+        function renderAdditionalProject(p) {
+            return `
+                <article class="more-card" id="${p.id}">
+                    <span class="featured-label">${p.label}</span>
+                    <h3>${p.title}</h3>
+                    <p class="project-summary">${p.summary}</p>
+                    <ul class="bullet-list">${list(p.impact)}</ul>
+                    ${whatIDid(p)}
+                    <div class="project-tags">${tags(p.tech)}</div>
+                </article>
+            `;
+        }
+
+        function renderPersonalProject(p) {
+            return `
+                <article class="mini-card" id="${p.id}">
+                    <div class="mini-card-img"><img src="${p.image}" alt="${p.imageAlt}" width="400" height="250" loading="lazy"></div>
+                    <div class="mini-card-body">
+                        <span class="status${p.status === 'Live' ? ' status--live' : ''}">${p.status}</span>
+                        <h3>${p.title}</h3>
+                        <p>${p.summary}</p>
+                        <ul class="bullet-list">${list(p.points)}</ul>
+                        <div class="project-tags">${tags(p.tech)}</div>
+                        ${p.link ? `<a href="${p.link}" target="_blank" rel="noopener" class="text-link">${p.linkText} ${icon('arrow-up-right-from-square')}</a>` : ''}
+                    </div>
+                </article>
+            `;
+        }
+
+        function renderEarlierProject(p) {
+            return `
+                <article class="more-card" id="${p.id}">
+                    <span class="status">${p.year}</span>
+                    <h3>${p.title}</h3>
+                    <p class="project-summary">${p.summary}</p>
+                    <ul class="bullet-list">${list(p.points)}</ul>
+                    <div class="project-tags">${tags(p.tech)}</div>
+                    <a href="${p.link}" target="_blank" rel="noopener" class="text-link">${icon('github')} ${p.linkText}</a>
+                </article>
+            `;
+        }
+
+        fetch('content/content.json')
+            .then(r => r.json())
+            .then(data => {
+                document.getElementById('featured-projects-list').innerHTML =
+                    data.featuredProjects.map(renderFeaturedProject).join('');
+                document.getElementById('personal-projects-list').innerHTML =
+                    data.personalProjects.map(renderPersonalProject).join('');
+                document.getElementById('additional-projects-list').innerHTML =
+                    data.additionalProjects.map(renderAdditionalProject).join('');
+                document.getElementById('earlier-projects-list').innerHTML =
+                    data.earlierProjects.map(renderEarlierProject).join('');
+
+                // Open and scroll to the project named in the URL
+                const target = window.location.hash && document.getElementById(window.location.hash.slice(1));
+                if (target) {
+                    const details = target.querySelector('details');
+                    if (details) details.open = true;
+                    setTimeout(() => target.scrollIntoView({ block: 'start' }), 100);
+                }
+            })
+            .catch(err => {
+                console.error('Failed to load content.json:', err);
+                document.getElementById('featured-projects-list').innerHTML =
+                    '<p class="load-error">This didn\'t load. Try refreshing, or <a href="assets/cv/Abdelhamid_Ben_Brahim_CV.pdf">download my CV</a>.</p>';
+            });
+    </script>
+
+</body>
+</html>

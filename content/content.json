@@ -1,0 +1,460 @@
+{
+  "profile": {
+    "name": "Abdelhamid Ben Brahim",
+    "shortName": "Abdel",
+    "title": "Data Engineer | Analytics Engineer | Financial Services",
+    "tagline": "I build and run the data platform behind a UK bank's regulatory reporting. I'm also a chartered accountant, so I understand the numbers as well as the pipelines.",
+    "socials": {
+      "github": "https://github.com/TonpaZoldyck",
+      "linkedin": "https://www.linkedin.com/in/abdelhamid-ben-brahim/",
+      "email": "mailto:benbrahimabdel45@gmail.com"
+    },
+    "cv": "assets/cv/Abdelhamid_Ben_Brahim_CV.pdf",
+    "stats": [
+      {
+        "value": "~425",
+        "label": "dbt models in the platform I own"
+      },
+      {
+        "value": "27 min",
+        "label": "to run the models, down from 1h 30m"
+      },
+      {
+        "value": "3–5 min",
+        "label": "to find a failure, down from 1–2 hours"
+      },
+      {
+        "value": "100%",
+        "label": "of submissions on time and accurate"
+      }
+    ],
+    "now": {
+      "updated": "December 2026",
+      "items": [
+        "Extending my column-level lineage engine to the remaining regulatory outputs, due early 2027.",
+        "Leading AI adoption in regulatory reporting: building shared skills and teaching colleagues to use them well.",
+        "Testing Story Recommender, a private, offline book recommender."
+      ]
+    }
+  },
+  "featuredProjects": [
+    {
+      "id": "lineage-engine",
+      "label": "Data Lineage",
+      "title": "Column-Level Lineage Engine for dbt",
+      "headline": "A month of manual work for three people, now computed on every run",
+      "summary": "A Python tool that traces regulatory output columns back through hundreds of dbt models to their source. It reads the code itself, so the answer is the same every time.",
+      "impact": [
+        "Replaces a manual refresh that took three people about a month, two of them full time",
+        "Every platform run now produces its own up-to-date lineage record",
+        "Many outputs are already 100% validated. The first phase is live and the rest is due early 2027"
+      ],
+      "whatIDid": [
+        "Traced columns through four or five layers of models and up to 20 branches for a single entity",
+        "Handled the hard cases: SELECT *, missing refs and sources, and keeping the scope to real outputs",
+        "Grouped branches that look different in code but mean the same thing to the business",
+        "Built checks that mark each trace as fully or partly validated and give the reason, tested against lineage I had verified by hand",
+        "Wrote an agent skill so any developer can ask a lineage question and get the tool's answer, not a model's guess"
+      ],
+      "tech": [
+        "Python",
+        "dbt",
+        "SQL",
+        "Agent skills"
+      ],
+      "diagram": "assets/diagrams/lineage.svg",
+      "diagramAlt": "Diagram: one output column traced back through pre-output and staging models to its source table.",
+      "post": "blog/column-level-lineage.html"
+    },
+    {
+      "id": "platform-rearchitecture",
+      "label": "Platform Architecture",
+      "title": "Regulatory Platform Re-architecture",
+      "headline": "Model runs cut from 1h 30m to 27 minutes",
+      "summary": "A seven-month rebuild of the orchestration and validation layer, designed and delivered with one other developer. The principle was to fail fast and fail early.",
+      "impact": [
+        "Failures now show up in 3–5 minutes, not 1–2 hours into a run",
+        "Archiving a run takes about an hour, down from 3h 40m",
+        "Far fewer reruns in each monthly cycle",
+        "Mistakes in business-maintained files are caught as soon as a run starts"
+      ],
+      "whatIDid": [
+        "Moved validation to the front of the pipeline, with data contracts on more than 100 inputs",
+        "Added a light DuckDB mode next to the full SQL Server run",
+        "Used DuckLake on PostgreSQL for the early checks",
+        "Made runs immutable, with proper logs, artifacts and archiving",
+        "Built a dbt retry that compares manifests and reruns only what changed, failed or was skipped"
+      ],
+      "tech": [
+        "Python",
+        "Prefect",
+        "dbt",
+        "SQL Server",
+        "PostgreSQL",
+        "DuckDB / DuckLake",
+        "Azure"
+      ],
+      "diagram": "assets/diagrams/rearchitecture.svg",
+      "diagramAlt": "Bar chart, before and now: running the models 1h 30m to 27 minutes; archiving 3h 40m to about 1 hour; finding a failure 1 to 2 hours to 3 to 5 minutes.",
+      "post": "blog/fail-early.html"
+    },
+    {
+      "id": "regulatory-system",
+      "label": "System Ownership",
+      "title": "End-to-End Regulatory Reporting Platform",
+      "headline": "Monthly reporting completed in as little as a week",
+      "summary": "I own the platform that produces a UK specialist bank's COREP, FINREP and Basel III/IV inputs, from ingestion through to production.",
+      "impact": [
+        "100% of submissions, internal and external, delivered on time and accurate",
+        "General ledger import cut from 2.5 hours to 1 hour",
+        "One critical query cut from about 40 minutes to under a minute"
+      ],
+      "whatIDid": [
+        "Run orchestration, transformation, ingestion and production deployments",
+        "Introduced pull-request reviews, now standard across the team",
+        "Built a CI gate that compiles the project and runs core tests on every change",
+        "Moved 100+ test cases into reusable dbt macros",
+        "Strengthened change control and audit trail, including moving production from DuckDB to SQL Server"
+      ],
+      "tech": [
+        "dbt",
+        "SQL Server",
+        "Python",
+        "Prefect"
+      ],
+      "diagram": "assets/diagrams/platform.svg",
+      "diagramAlt": "Diagram: sources, Python ingestion, about 425 dbt models, tests and reconciliation, then regulatory outputs, all orchestrated by Prefect."
+    },
+    {
+      "id": "migrations-integrations",
+      "label": "Migrations",
+      "title": "Banking Migrations and Integrations",
+      "headline": "Corporate deposits moved in about three months, with a clean cutover",
+      "summary": "I bring new products, acquired lenders and replacement systems into regulatory reporting without breaking what already works.",
+      "impact": [
+        "Retired a legacy corporate deposits system on a very tight timeline",
+        "Onboarded an acquired specialist lender in about six weeks",
+        "Delivered two lending portfolios in about three months combined, when one normally takes three or more",
+        "Cut one portfolio's monthly reconciliation differences by about 95%"
+      ],
+      "whatIDid": [
+        "Tested, integrated and deployed the deposits changes, building on another developer's core work",
+        "Raised risks early, which kept the cutover clean",
+        "Agreed what each metric means with the business before building it",
+        "Built a three-way reconciliation between source systems, ledger and reporting output"
+      ],
+      "tech": [
+        "SQL",
+        "dbt",
+        "Python",
+        "SQL Server"
+      ],
+      "diagram": "assets/diagrams/migrations.svg",
+      "diagramAlt": "Diagram: an old system is replaced by a new platform, then mapping and testing, then reconciliation, then unbroken regulatory outputs."
+    },
+    {
+      "id": "ai-agent-engineering",
+      "label": "AI Engineering",
+      "title": "AI Agents and Skills for Regulatory Reporting",
+      "headline": "AI champion for the regulatory reporting team",
+      "summary": "I build the agents and skills the team uses, and teach people when to trust them and when to check.",
+      "impact": [
+        "Business users can answer common reporting questions themselves",
+        "Shared skills give dbt, Python and platform changes a consistent structure",
+        "Weekly coaching for engineers and senior stakeholders"
+      ],
+      "whatIDid": [
+        "Built agents grounded in the platform's data model using vector search",
+        "Wrote skills that take a change from spec to release, for my team and others",
+        "Connected agents to deterministic tools, such as the lineage engine, so answers can be checked"
+      ],
+      "tech": [
+        "OpenAI Codex",
+        "RAG / Vector search",
+        "Agent skills",
+        "Python"
+      ],
+      "diagram": "assets/diagrams/ai.svg",
+      "diagramAlt": "Diagram: a question goes to a team skill, which uses lineage, the data model and tests to give an answer people can check."
+    }
+  ],
+  "additionalProjects": [
+    {
+      "id": "ml-anomaly-detection",
+      "label": "UK specialist bank",
+      "title": "ML Anomaly Detection for Regulatory Data",
+      "summary": "A Python layer I proposed and built on top of rule-based checks, to flag outliers and unexpected changes before submission.",
+      "impact": [
+        "Automated much of the reconciliation work the business team did by hand",
+        "Catches data-quality issues earlier than rule-based validation alone"
+      ],
+      "whatIDid": [
+        "Compared SVMs, multiple regression and Hugging Face models",
+        "Flagged outliers, large errors and unexpected changes against prior snapshots",
+        "Ran it alongside the existing validation in the production pipeline"
+      ],
+      "tech": [
+        "Python",
+        "Scikit-learn",
+        "Hugging Face"
+      ]
+    },
+    {
+      "id": "trading-productivity",
+      "title": "Trading and Productivity Reporting on Azure",
+      "summary": "A data pipeline and star schema that replaced manual Excel tracking of utilisation and weekly trading metrics across an accountancy group.",
+      "impact": [
+        "Gave partners daily dashboards in place of slow manual extracts",
+        "Made billings, capacity and work in progress visible in one place"
+      ],
+      "whatIDid": [
+        "Turned legacy requirements into a star-schema model",
+        "Built Azure Data Factory pipelines to bring in operations data",
+        "Added automated validation in Python and a Power BI semantic layer"
+      ],
+      "tech": [
+        "Azure Data Factory",
+        "Data modelling",
+        "Python",
+        "Power BI"
+      ],
+      "label": "Gravita"
+    },
+    {
+      "id": "revenue-dashboard",
+      "title": "Revenue Testing & Sampling Automation",
+      "summary": "A rebuild of how receivables and revenue were tested for a large UK property client.",
+      "impact": [
+        "Cut manual sampling and testing from 8 days to 2",
+        "Targeted sampling at high-risk areas, making the audit more precise"
+      ],
+      "whatIDid": [
+        "Built a repeatable data model in Power Query",
+        "Wrote DAX measures for the reporting logic",
+        "Brought separate steps together in one automated report"
+      ],
+      "tech": [
+        "Power BI",
+        "DAX",
+        "Power Query"
+      ],
+      "label": "Deloitte"
+    }
+  ],
+  "personalProjects": [
+    {
+      "id": "story-recommender",
+      "title": "Story Recommender",
+      "status": "Research prototype",
+      "summary": "A desktop app that turns your reading history into book recommendations, offline and on your own computer.",
+      "points": [
+        "Learns from the shelves of about 860,000 readers",
+        "Tested on 5,000 readers it had never seen, plus a separate dataset",
+        "In my latest study, a new model found over a quarter more of the books readers went on to love, from just three ratings"
+      ],
+      "tech": [
+        "Rust",
+        "Tauri",
+        "Svelte",
+        "Python",
+        "DuckDB"
+      ],
+      "image": "assets/diagrams/story.svg",
+      "imageAlt": "Diagram: reader data and your ratings feed a similar-books map, which produces a ranked list."
+    },
+    {
+      "id": "peakpick",
+      "title": "PeakPick",
+      "status": "Live",
+      "summary": "A party game for friends on a call. Everyone races to find the clip that best fits the prompt, then the group rates them all.",
+      "points": [
+        "Real-time rooms with no sign-up and no install",
+        "Runs on Postgres and live updates, with no separate game server"
+      ],
+      "tech": [
+        "Next.js",
+        "TypeScript",
+        "Supabase"
+      ],
+      "image": "assets/images/peakpick.webp",
+      "imageAlt": "PeakPick home screen with Create Game and Join Game buttons.",
+      "link": "https://peak-pick-app.vercel.app/",
+      "linkText": "Play PeakPick"
+    },
+    {
+      "id": "ayah-round",
+      "title": "Ayah Round",
+      "status": "Live",
+      "summary": "A free Quran game for families and friends in the same room. The app plays an ayah and everyone answers out loud.",
+      "points": [
+        "No ads, no accounts and no tracking",
+        "Backup audio sources keep the recitation playing if one fails"
+      ],
+      "tech": [
+        "TypeScript",
+        "Preact",
+        "Cloudflare"
+      ],
+      "image": "assets/images/ayah-round.webp",
+      "imageAlt": "Ayah Round start screen with a New ayah button.",
+      "link": "https://ayah-round.noor-apps.workers.dev/",
+      "linkText": "Play Ayah Round"
+    },
+    {
+      "id": "chess-coach",
+      "title": "Chess Coach",
+      "status": "Runs locally",
+      "summary": "A post-game coach trained on my own games. It looks for the best move I would realistically find, not just the engine's favourite.",
+      "points": [
+        "Combines Stockfish, a model of human play and models trained on about 3,000 of my games",
+        "Has to beat simpler baselines on later games before I trust it. The move recommender hasn't passed yet"
+      ],
+      "tech": [
+        "Python",
+        "scikit-learn",
+        "PyTorch",
+        "SQLite"
+      ],
+      "image": "assets/diagrams/chess.svg",
+      "imageAlt": "Diagram: an engine, a human-move model and my own games feed a search for the best move I would find."
+    }
+  ],
+  "earlierProjects": [
+    {
+      "id": "movie-recommendation",
+      "title": "Movie Recommender",
+      "year": "2023",
+      "summary": "My first recommender, built on 100,000 film ratings. Three years later the same idea grew into Story Recommender.",
+      "points": [
+        "Grouped viewers by taste, then predicted how they would rate a film",
+        "Compared SVD, Random Forest, support vector and linear models, and tried a PyTorch network"
+      ],
+      "tech": [
+        "Python",
+        "PyTorch",
+        "scikit-learn"
+      ],
+      "link": "https://github.com/TonpaZoldyck/Moviematcher",
+      "linkText": "View the code"
+    },
+    {
+      "id": "imdb-nlp",
+      "title": "IMDb Review Sentiment",
+      "year": "2023",
+      "summary": "A text model that reads a film review and decides whether it is positive or negative.",
+      "points": [
+        "87% accuracy on about 7,400 held-out reviews, up from 67% for the word-list baseline",
+        "The simplest tuned model, Naive Bayes, beat XGBoost and Random Forest"
+      ],
+      "tech": [
+        "Python",
+        "BigQuery",
+        "NLP",
+        "XGBoost"
+      ],
+      "link": "https://github.com/TonpaZoldyck/moviereviewsNLPmodeling",
+      "linkText": "View the code"
+    }
+  ],
+  "skills": {
+    "languages": [
+      "Python",
+      "SQL / T-SQL",
+      "Bash and PowerShell"
+    ],
+    "dataEngineering": [
+      "dbt (macros, testing, lineage)",
+      "Data contracts and validation",
+      "Data modelling (star schema)",
+      "Pipeline and query optimisation",
+      "Regulatory reporting (COREP / FINREP)"
+    ],
+    "toolsPlatforms": [
+      "Prefect",
+      "SQL Server and PostgreSQL",
+      "DuckDB and DuckLake",
+      "Azure and AWS",
+      "Power BI and Tableau",
+      "Git and CI/CD"
+    ],
+    "aiAgentEngineering": [
+      "Agents and shared skills",
+      "OpenAI Codex (daily use)",
+      "RAG / vector search",
+      "Hugging Face",
+      "Anomaly detection"
+    ]
+  },
+  "blogPosts": [
+    {
+      "id": "fail-early",
+      "title": "Fail Early: What I Learned Rebuilding a Regulatory Data Platform",
+      "date": "2026-12-27",
+      "dateFormatted": "27 December 2026",
+      "summary": "Our checks were good, but they ran too late. Here is how moving them to the front cut the time to find a failure from 1–2 hours to 3–5 minutes.",
+      "tags": [
+        "Data Contracts",
+        "Prefect",
+        "DuckDB",
+        "Architecture"
+      ],
+      "url": "blog/fail-early.html"
+    },
+    {
+      "id": "column-level-lineage",
+      "title": "Building Column-Level Lineage for a 425-Model dbt Project",
+      "date": "2026-12-27",
+      "dateFormatted": "27 December 2026",
+      "summary": "Our lineage took three people a month to update by hand. Here is how I replaced it with a tool that works it out from the code on every run.",
+      "tags": [
+        "dbt",
+        "Python",
+        "Data Lineage",
+        "AI Agents"
+      ],
+      "url": "blog/column-level-lineage.html"
+    },
+    {
+      "id": "legacy-system-integration",
+      "title": "How I Integrated a Legacy Acquisition Database into a Modern Analytics Platform",
+      "date": "2026-04-15",
+      "dateFormatted": "15 April 2026",
+      "summary": "A technical deep dive into transforming a fragmented legacy SQL database from an acquired business into a clean star schema powering unified financial and productivity reporting.",
+      "tags": [
+        "SQL",
+        "Azure Data Factory",
+        "Data Warehousing",
+        "Star Schema"
+      ],
+      "url": "blog/legacy-system-integration.html"
+    },
+    {
+      "id": "pipeline-optimisation",
+      "title": "How I Reduced a Data Pipeline Runtime by Over 60%",
+      "date": "2026-04-10",
+      "dateFormatted": "10 April 2026",
+      "summary": "A deep dive into diagnosing and eliminating bottlenecks in a large-scale regulatory data pipeline — replacing Pandas ingestion with direct Parquet-to-DuckDB streaming and applying SQL pushdown optimisation.",
+      "tags": [
+        "Python",
+        "DuckDB",
+        "Parquet",
+        "Performance Engineering"
+      ],
+      "url": "blog/pipeline-optimisation.html"
+    },
+    {
+      "id": "running-dbt-blog",
+      "title": "What Running dbt at Enterprise Scale Actually Looks Like",
+      "date": "2026-04-05",
+      "dateFormatted": "5 April 2026",
+      "summary": "A technical deep dive into operating dbt in a large-scale regulatory reporting environment with 350+ models, thousands of tests, 12+ source systems, and enterprise-grade data controls.",
+      "tags": [
+        "dbt",
+        "Banking",
+        "Regulatory Reporting",
+        "Data Engineering"
+      ],
+      "url": "blog/running-dbt-blog.html"
+    }
+  ]
+}

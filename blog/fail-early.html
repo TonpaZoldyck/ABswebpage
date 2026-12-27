@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fail Early: What I Learned Rebuilding a Regulatory Data Platform - Abdelhamid Ben Brahim</title>
+    <meta name="description" content="Our checks were good, but they ran too late. Here is how moving them to the front cut the time to find a failure from 1–2 hours to 3–5 minutes.">
+    <meta name="color-scheme" content="light dark">
+    <link rel="canonical" href="https://tonpazoldyck.github.io/ABswebpage/blog/fail-early.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Fail Early: What I Learned Rebuilding a Regulatory Data Platform">
+    <meta property="og:description" content="Our checks were good, but they ran too late. Here is how moving them to the front cut the time to find a failure from 1–2 hours to 3–5 minutes.">
+    <meta property="og:url" content="https://tonpazoldyck.github.io/ABswebpage/blog/fail-early.html">
+    <meta property="og:image" content="https://tonpazoldyck.github.io/ABswebpage/assets/images/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Navbar -->
+    <nav class="navbar" aria-label="Main">
+        <div class="container">
+            <a href="../index.html" class="nav-brand" aria-label="Abdelhamid Ben Brahim, home">AB</a>
+            <button class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../projects.html">Projects</a></li>
+                <li><a href="../blog.html" class="nav-active" aria-current="page">Blog</a></li>
+                <li><a href="../about.html">About</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-overlay" id="nav-overlay"></div>
+        </div>
+    </nav>
+
+    <main id="main">
+
+    <!-- Post Header -->
+    <section class="page-header">
+        <div class="container container--post">
+            <a href="../blog.html" class="back-link"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-left"></use></svg> Back to Blog</a>
+            <div class="post-meta-row">
+                <span class="blog-date">27 December 2026</span>
+                <div class="post-tags">
+                    <span class="tag">Data Contracts</span><span class="tag">Prefect</span><span class="tag">DuckDB</span><span class="tag">Architecture</span>
+                </div>
+            </div>
+            <h1>Fail Early: What I Learned Rebuilding a Regulatory Data Platform</h1>
+        </div>
+    </section>
+
+    <!-- Post Content -->
+    <section class="post-section">
+        <div class="container container--post">
+            <article class="post-content">
+
+                <p>The worst time to find out that an input file is wrong is near the end of the run that needed it.</p>
+
+                <p>Any team that runs a big batch pipeline knows the feeling. The tests are good, but they run late. On the
+                    regulatory reporting platform I own, I wanted better than that. So in 2026 I spent about seven months, with one other developer, rebuilding the orchestration (Python and Prefect) and the validation around one idea: if a run is going to fail, it should fail in the first
+                    few minutes and say why.</p>
+
+                <h2>Good Checks in the Wrong Place</h2>
+
+                <p>The platform turns banking data into the inputs for regulatory reports, through about 425 dbt models on
+                    SQL Server. Most of the checks were dbt tests, so they ran after the models they were testing.</p>
+
+                <p>That's fine when a run takes five minutes. When models take an hour and a half, a problem in the first
+                    file might only show up near the end. You fix one row, start again and wait.</p>
+
+                <p>I'd used the system long enough to know what usually broke, and it was rarely clever SQL. It was a
+                    missing value, a stale table, or a mapping file saved in the wrong format. We could have known all of
+                    that before the first model ran.</p>
+
+                <h2>A Contract for Every Input</h2>
+
+                <p>The biggest change was giving every input a data contract. There are more than 100 of them, covering
+                    warehouse tables and the CSV files our business teams maintain. A contract says what an input must look
+                    like before we will use it.</p>
+
+                <div class="code-block">
+                    <div class="code-label">A simplified example, with made-up names</div>
+                    <pre><code>input: product_mapping
+owner: business team
+format: csv
+freshness: updated this month
+columns:
+  product_code:  required, unique
+  report_line:   required, one of the allowed values
+  start_date:    required, a valid date
+cross_checks:
+  - every product_code in loans exists in this file</code></pre>
+                </div>
+
+                <p>The last rule matters most. A file can be perfectly valid on its own and still be wrong, because it's
+                    missing a product that appeared in another table yesterday. Checking inputs against each other
+                    catches problems that checking them one at a time never will.</p>
+
+                <p>The checks run first, many of them on DuckLake, which keeps its catalogue in a PostgreSQL database. SQL Server
+                    doesn't start the heavy work until they pass.</p>
+
+                <p>Contracts also changed our conversations. When an upstream team plans a change, we can open the
+                    contract, agree what should be different and update it together. It's a much better place to find out than a failed run.</p>
+
+                <h2>Friction as a Feature</h2>
+
+                <p>Stopping a run over one bad value can feel harsh, and there is always a case for a warning instead. </p>
+
+                <p>But a warning in a long log is a problem you have chosen to find later. If the input matters, stop,
+                    name the file and the rule it broke, and let the person who owns it fix it. A little friction at the
+                    start is much cheaper than a lot of it on deadline day.</p>
+
+                <h2>A Quick Run Before the Full One</h2>
+
+                <p>Some mistakes only appear when the models actually run. For those we added a light mode, which runs on
+                    DuckDB on the same server.</p>
+
+                <p>It doesn't replace the full run. The two databases don't behave identically, and SQL Server is still
+                    where production happens. The light mode answers a smaller question: is this worth starting? Failures now usually show up in three to five minutes.</p>
+
+                <h2>When Something Still Fails</h2>
+
+                <p>Failing early doesn't mean never failing, so we made recovery cheaper and safer too.</p>
+
+                <ul class="bullet-list">
+                    <li><strong>Retry only what needs it.</strong> dbt writes a manifest, a file describing every model in
+                        the project. Our retry compares manifests, then reruns only what changed, failed or was
+                        skipped.</li>
+                    <li><strong>Runs can't be edited afterwards.</strong> Each one keeps its own logs and outputs, so we
+                        can always show what happened.</li>
+                    <li><strong>A failed run can't be archived.</strong> Only a complete, successful run becomes part of
+                        the record.</li>
+                </ul>
+
+                <h2>What Changed</h2>
+
+                <div class="result-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Measure</th>
+                                <th>Before</th>
+                                <th>After</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Finding a failure</td>
+                                <td>1–2 hours</td>
+                                <td><strong>3–5 minutes</strong></td>
+                            </tr>
+                            <tr>
+                                <td>Running the models</td>
+                                <td>1h 30m</td>
+                                <td><strong>27 minutes</strong></td>
+                            </tr>
+                            <tr>
+                                <td>Archiving a run</td>
+                                <td>3h 40m</td>
+                                <td><strong>About 1 hour</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p>We also rerun far less often. The faster models get the attention, but the reruns matter more to me. Every
+                    one we avoid gives that time back to checking the numbers, which is what the deadline is really for.</p>
+
+                <h2>If You're Planning Something Similar</h2>
+
+                <ul class="bullet-list">
+                    <li><strong>Start with your failure history.</strong> List what broke your last ten runs, and move
+                        those checks to the front first.</li>
+                    <li><strong>Leave some checks at the end.</strong> A reconciliation needs finished numbers. Shift left
+                        what you can, not everything.</li>
+                    <li><strong>Write errors for the person who will fix them.</strong> That may be someone who has never
+                        opened your code.</li>
+                    <li><strong>Agree contracts with people, not just schemas.</strong> The file is the easy part. The
+                        value is in both sides knowing what was promised.</li>
+                </ul>
+
+                <p>It was one of the most enjoyable projects I've worked on. Very little of it was about writing faster
+                    code. Mostly it was about working out what we needed to know, and how early we could know it.</p>
+
+                <div class="post-footer">
+                    <a href="../projects.html#platform-rearchitecture" class="btn">See the Project</a>
+                    <a href="../blog.html" class="btn btn-outline">All Posts</a>
+                </div>
+
+            </article>
+        </div>
+    </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../projects.html">Projects</a></li>
+                <li><a href="../blog.html">Blog</a></li>
+                <li><a href="../about.html">About</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+            </ul>
+            <p>&copy; 2026 Abdelhamid Ben Brahim. Data Engineer / Analytics Engineer.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile nav toggle
+        const navToggle = document.getElementById('nav-toggle');
+        const navLinks = document.getElementById('nav-links');
+        const navOverlay = document.getElementById('nav-overlay');
+
+        function setNav(open) {
+            navLinks.classList.toggle('active', open);
+            navOverlay.classList.toggle('active', open);
+            navToggle.setAttribute('aria-expanded', open);
+        }
+
+        navToggle.addEventListener('click', () => setNav(!navLinks.classList.contains('active')));
+        navOverlay.addEventListener('click', () => setNav(false));
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') setNav(false); });
+    </script>
+
+</body>
+</html>

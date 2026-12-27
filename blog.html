@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog - Abdelhamid Ben Brahim | Data Engineer</title>
+    <meta name="description" content="Writing on data engineering, dbt, lineage and pipeline performance in financial services.">
+    <meta name="color-scheme" content="light dark">
+    <link rel="canonical" href="https://tonpazoldyck.github.io/ABswebpage/blog.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Blog - Abdelhamid Ben Brahim | Data Engineer">
+    <meta property="og:description" content="Writing on data engineering, dbt, lineage and pipeline performance in financial services.">
+    <meta property="og:url" content="https://tonpazoldyck.github.io/ABswebpage/blog.html">
+    <meta property="og:image" content="https://tonpazoldyck.github.io/ABswebpage/assets/images/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Navbar -->
+    <nav class="navbar" aria-label="Main">
+        <div class="container">
+            <a href="index.html" class="nav-brand" aria-label="Abdelhamid Ben Brahim, home">AB</a>
+            <button class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="blog.html" class="nav-active" aria-current="page">Blog</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-overlay" id="nav-overlay"></div>
+        </div>
+    </nav>
+
+    <main id="main">
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Blog</h1>
+            <p class="page-subtitle">What I've learned building data systems in financial services.</p>
+        </div>
+    </section>
+
+    <!-- Blog Listing -->
+    <section class="blog-section">
+        <div class="container">
+            <div class="blog-list" id="blog-list"></div>
+            <noscript>
+                <ul class="bullet-list">
+                    <li><a href="blog/column-level-lineage.html">Building Column-Level Lineage for a 425-Model dbt Project</a></li>
+                    <li><a href="blog/legacy-system-integration.html">How I Integrated a Legacy Acquisition Database into a Modern Analytics Platform</a></li>
+                    <li><a href="blog/pipeline-optimisation.html">How I Reduced a Data Pipeline Runtime by Over 60%</a></li>
+                    <li><a href="blog/running-dbt-blog.html">What Running dbt at Enterprise Scale Actually Looks Like</a></li>
+                </ul>
+            </noscript>
+        </div>
+    </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <p>&copy; 2026 Abdelhamid Ben Brahim. Data Engineer / Analytics Engineer.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile nav toggle
+        const navToggle = document.getElementById('nav-toggle');
+        const navLinks = document.getElementById('nav-links');
+        const navOverlay = document.getElementById('nav-overlay');
+
+        function setNav(open) {
+            navLinks.classList.toggle('active', open);
+            navOverlay.classList.toggle('active', open);
+            navToggle.setAttribute('aria-expanded', open);
+        }
+
+        navToggle.addEventListener('click', () => setNav(!navLinks.classList.contains('active')));
+        navOverlay.addEventListener('click', () => setNav(false));
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') setNav(false); });
+
+        // Load blog posts from content.json
+        fetch('content/content.json')
+            .then(r => r.json())
+            .then(data => {
+                document.getElementById('blog-list').innerHTML = data.blogPosts.map(post => `
+                    <article class="blog-item">
+                        <span class="blog-date">${post.dateFormatted}</span>
+                        <h2 class="blog-title"><a href="${post.url}">${post.title}</a></h2>
+                        <p class="blog-summary">${post.summary}</p>
+                        <div class="post-tags">
+                            ${post.tags.map(t => `<span class="tag">${t}</span>`).join('')}
+                        </div>
+                    </article>
+                `).join('');
+            })
+            .catch(() => {
+                document.getElementById('blog-list').innerHTML = '<p class="load-error">Posts didn\'t load. Try refreshing the page.</p>';
+            });
+    </script>
+
+</body>
+</html>

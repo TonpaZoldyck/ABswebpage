@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Abdelhamid Ben Brahim | Data Engineer</title>
+    <meta name="description" content="Get in touch with Abdelhamid Ben Brahim about senior data engineering and analytics engineering roles.">
+    <meta name="color-scheme" content="light dark">
+    <link rel="canonical" href="https://tonpazoldyck.github.io/ABswebpage/contact.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Contact - Abdelhamid Ben Brahim | Data Engineer">
+    <meta property="og:description" content="Get in touch with Abdelhamid Ben Brahim about senior data engineering and analytics engineering roles.">
+    <meta property="og:url" content="https://tonpazoldyck.github.io/ABswebpage/contact.html">
+    <meta property="og:image" content="https://tonpazoldyck.github.io/ABswebpage/assets/images/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Navbar -->
+    <nav class="navbar" aria-label="Main">
+        <div class="container">
+            <a href="index.html" class="nav-brand" aria-label="Abdelhamid Ben Brahim, home">AB</a>
+            <button class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html" class="nav-active" aria-current="page">Contact</a></li>
+            </ul>
+            <div class="nav-overlay" id="nav-overlay"></div>
+        </div>
+    </nav>
+
+    <main id="main">
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Get in Touch</h1>
+            <p class="page-subtitle">I'm open to senior data engineering and analytics engineering roles, especially in financial services and fintech. I'm always happy to talk about dbt, lineage or AI tooling too.</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+        <div class="container">
+
+            <div class="contact-grid">
+
+                <div class="contact-card">
+                    <div class="contact-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#envelope"></use></svg></div>
+                    <h2>Email</h2>
+                    <p>benbrahimabdel45@gmail.com</p>
+                    <a href="mailto:benbrahimabdel45@gmail.com" class="btn">Send Email</a>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#linkedin"></use></svg></div>
+                    <h2>LinkedIn</h2>
+                    <p>Connect and see my career history.</p>
+                    <a href="https://www.linkedin.com/in/abdelhamid-ben-brahim/" target="_blank" rel="noopener" class="btn btn-outline">Connect</a>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg></div>
+                    <h2>GitHub</h2>
+                    <p>Public code from my side projects.</p>
+                    <a href="https://github.com/TonpaZoldyck" target="_blank" rel="noopener" class="btn btn-outline">View Profile</a>
+                </div>
+
+            </div>
+
+            <div class="contact-note">
+                <p>I'm based in <strong>London, UK</strong> and open to remote and hybrid roles. I usually reply within 24&ndash;48 hours.</p>
+            </div>
+
+        </div>
+    </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <p>&copy; 2026 Abdelhamid Ben Brahim. Data Engineer / Analytics Engineer.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile nav toggle
+        const navToggle = document.getElementById('nav-toggle');
+        const navLinks = document.getElementById('nav-links');
+        const navOverlay = document.getElementById('nav-overlay');
+
+        function setNav(open) {
+            navLinks.classList.toggle('active', open);
+            navOverlay.classList.toggle('active', open);
+            navToggle.setAttribute('aria-expanded', open);
+        }
+
+        navToggle.addEventListener('click', () => setNav(!navLinks.classList.contains('active')));
+        navOverlay.addEventListener('click', () => setNav(false));
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') setNav(false); });
+    </script>
+
+</body>
+</html>

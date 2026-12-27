@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Not Found - Abdelhamid Ben Brahim</title>
+    <meta name="description" content="This page doesn&rsquo;t exist.">
+    <meta name="color-scheme" content="light dark">
+    <meta name="robots" content="noindex">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Page Not Found - Abdelhamid Ben Brahim">
+    <meta property="og:description" content="This page doesn&rsquo;t exist.">
+    <meta property="og:url" content="https://tonpazoldyck.github.io/ABswebpage/404.html">
+    <meta property="og:image" content="https://tonpazoldyck.github.io/ABswebpage/assets/images/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/svg+xml" href="/ABswebpage/assets/favicon.svg">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/ABswebpage/assets/css/styles.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Navbar -->
+    <nav class="navbar" aria-label="Main">
+        <div class="container">
+            <a href="/ABswebpage/index.html" class="nav-brand" aria-label="Abdelhamid Ben Brahim, home">AB</a>
+            <button class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="/ABswebpage/index.html">Home</a></li>
+                <li><a href="/ABswebpage/projects.html">Projects</a></li>
+                <li><a href="/ABswebpage/blog.html">Blog</a></li>
+                <li><a href="/ABswebpage/about.html">About</a></li>
+                <li><a href="/ABswebpage/contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-overlay" id="nav-overlay"></div>
+        </div>
+    </nav>
+
+    <main id="main">
+
+    <section class="page-header page-header--tall">
+        <div class="container">
+            <h1>That page doesn't exist</h1>
+            <p class="page-subtitle">It may have moved when I updated the site.</p>
+            <div class="cta-buttons cta-buttons--start">
+                <a href="/ABswebpage/index.html" class="btn">Go to the Homepage</a>
+                <a href="/ABswebpage/projects.html" class="btn btn-outline">See Projects</a>
+            </div>
+        </div>
+    </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="/ABswebpage/index.html">Home</a></li>
+                <li><a href="/ABswebpage/projects.html">Projects</a></li>
+                <li><a href="/ABswebpage/blog.html">Blog</a></li>
+                <li><a href="/ABswebpage/about.html">About</a></li>
+                <li><a href="/ABswebpage/contact.html">Contact</a></li>
+            </ul>
+            <p>&copy; 2026 Abdelhamid Ben Brahim. Data Engineer / Analytics Engineer.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile nav toggle
+        const navToggle = document.getElementById('nav-toggle');
+        const navLinks = document.getElementById('nav-links');
+        const navOverlay = document.getElementById('nav-overlay');
+
+        function setNav(open) {
+            navLinks.classList.toggle('active', open);
+            navOverlay.classList.toggle('active', open);
+            navToggle.setAttribute('aria-expanded', open);
+        }
+
+        navToggle.addEventListener('click', () => setNav(!navLinks.classList.contains('active')));
+        navOverlay.addEventListener('click', () => setNav(false));
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') setNav(false); });
+    </script>
+
+</body>
+</html>
